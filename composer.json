@@ -20,10 +20,6 @@
             "css"
         ]
     },
-	"require": {
-		"silverstripe/cms": "^4",
-		"silverstripe/framework": "^4",
-        "silverstripe/vendor-plugin": "^1"
-	},
+	"require": {},
 	"minimum-stability": "dev"
 }
