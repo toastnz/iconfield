@@ -2,6 +2,8 @@
 
 namespace Jaedb\IconField;
 use DirectoryIterator;
+use SilverStripe\Control\Director;
+use SilverStripe\Core\Path;
 use SilverStripe\View\Requirements;
 use SilverStripe\View\ArrayData;
 use SilverStripe\ORM\ArrayList;
@@ -28,7 +30,7 @@ class IconField extends OptionsetField {
 		}
 		
 		$icons = array();
-		$sourcePath = BASE_PATH.$sourceFolder;
+		$sourcePath = Path::join(Director::publicFolder(), $sourceFolder);
 		$extensions = array('jpg', 'jpeg', 'png', 'gif', 'bmp', 'svg');
 
 		// Scan each directory for files
@@ -48,7 +50,7 @@ class IconField extends OptionsetField {
 		}
 		
 		$this->source = $icons;		
-		Requirements::css('/resources/jaedb/iconfield/css/IconField.css');
+		Requirements::css('/_resources/jaedb/iconfield/css/IconField.css');
 	}
 	
 
