@@ -2,13 +2,15 @@
 
 namespace Jaedb\IconField;
 
-use SilverStripe\ORM\DB;
 use Jaedb\IconField\IconField;
+use SilverStripe\Forms\FormField;
+use SilverStripe\ORM\DB;
 use SilverStripe\ORM\FieldType\DBField;
 
 class Icon extends DBField {
 
-    function requireField() {
+    function requireField() : void
+	{
         DB::require_field($this->tableName, $this->name, 'Varchar(1024)');
     }
     
@@ -28,7 +30,8 @@ class Icon extends DBField {
 	 *
 	 * @return string
 	 */
-	public function forTemplate() {
+	public function forTemplate() : string
+	{
 		return $this->getTag();
 	}
 	
@@ -106,7 +109,8 @@ class Icon extends DBField {
 	 * (non-PHPdoc)
 	 * @see DBField::scaffoldFormField()
 	 */
-	public function scaffoldFormField($title = null, $params = null) {
+	public function scaffoldFormField(?string $title = null, array $params = []) : FormField
+	{
 		return IconField::create($this->name, $title);
 	}
 }
